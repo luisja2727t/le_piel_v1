@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piel Radiante</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+<!-- ══════════════════════════════════════════
+     PANTALLA DE LOGIN / REGISTRO
+══════════════════════════════════════════ -->
+<div id="authScreen">
+    <div class="auth-brand">
+        <h1 class="auth-title">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width:1.7rem;height:1.7rem" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+            </svg>
+            Piel Radiante
+        </h1>
+        <p class="auth-sub">Tu diario visual para una piel más sana.</p>
+    </div>
+
+    <div class="auth-card">
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="tabLogin"    onclick="authTab('login')">Iniciar sesión</button>
+            <button class="auth-tab"        id="tabRegister" onclick="authTab('register')">Registrarse</button>
+        </div>
+
+        <!-- LOGIN -->
+        <div class="auth-panel active" id="panelLogin">
+            <p class="auth-ptitle">¡Bienvenida de nuevo!</p>
+            <p class="auth-pdesc">Accede a tu historial de piel.</p>
+            <div class="auth-field">
+                <label class="auth-lbl">Correo electrónico</label>
+                <input class="auth-inp" type="email" id="lEmail" placeholder="tu@correo.com"/>
+            </div>
+            <div class="auth-field">
+                <label class="auth-lbl">Contraseña</label>
+                <div class="auth-pw">
+                    <input class="auth-inp" type="password" id="lPw" placeholder="••••••••"/>
+                    <button class="auth-eye" onclick="tglPw('lPw',this)">👁️</button>
+                </div>
+            </div>
+            <span class="auth-msg" id="lMsg"></span>
+            <button class="auth-btn-coral" id="btnLogin" onclick="doLogin()">
+                <div class="aspin" id="spLogin"></div>✨ Entrar
+            </button>
+        </div>
+
+        <!-- REGISTRO -->
+        <div class="auth-panel" id="panelRegister">
+            <p class="auth-ptitle">Crea tu cuenta</p>
+            <p class="auth-pdesc">Todo se guarda en tu dispositivo, de forma privada.</p>
+            <div class="auth-row2">
+                <div class="auth-field">
+                    <label class="auth-lbl">Nombre</label>
+                    <input class="auth-inp" type="text" id="rName" placeholder="Ana"/>
+                </div>
+                <div class="auth-field">
+                    <label class="auth-lbl">Apellido</label>
+                    <input class="auth-inp" type="text" id="rLast" placeholder="García"/>
+                </div>
+            </div>
+            <div class="auth-field">
+                <label class="auth-lbl">Correo electrónico</label>
+                <input class="auth-inp" type="email" id="rEmail" placeholder="tu@correo.com"/>
+            </div>
+            <div class="auth-field">
+                <label class="auth-lbl">Contraseña</label>
+                <div class="auth-pw">
+                    <input class="auth-inp" type="password" id="rPw" placeholder="Mín. 8 caracteres" oninput="strengthCheck(this.value)"/>
+                    <button class="auth-eye" onclick="tglPw('rPw',this)">👁️</button>
+                </div>
+                <div class="sbar"><div class="sfill" id="sfill"></div></div>
+            </div>
+            <div class="auth-field">
+                <label class="auth-lbl">Confirmar contraseña</label>
+                <div class="auth-pw">
+                    <input class="auth-inp" type="password" id="rPw2" placeholder="Repite tu contraseña"/>
+                    <button class="auth-eye" onclick="tglPw('rPw2',this)">👁️</button>
+                </div>
+            </div>
+            <span class="auth-msg" id="rMsg"></span>
+            <button class="auth-btn-purple" id="btnReg" onclick="doRegister()">
+                <div class="aspin" id="spReg"></div>✨ Crear cuenta gratis
+            </button>
+        </div>
+
+        <div class="auth-foot" id="fLogin">¿No tienes cuenta? <a href="#" onclick="authTab('register');return false">Regístrate gratis</a></div>
+        <div class="auth-foot" id="fReg" style="display:none">¿Ya tienes cuenta? <a href="#" onclick="authTab('login');return false">Inicia sesión</a></div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     APP PRINCIPAL
+══════════════════════════════════════════ -->
+<div id="appScreen" style="display:none">
+<div class="max-w-6xl mx-auto">
+
+    <!-- Cabecera -->
+    <header class="mb-8 text-center">
+        <div class="flex items-center justify-center mb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-accent-pink mr-3" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+            </svg>
+            <h1 class="text-4xl md:text-5xl font-bold text-accent-pink" style="font-family:'Playfair Display',serif">Piel Radiante</h1>
+        </div>
+        <p class="text-lg text-gray-600 mt-2">Tu diario visual para una piel más sana.</p>
+        <div class="mt-6 p-3 bg-card-light rounded-lg text-sm text-gray-700 flex items-center justify-between flex-wrap gap-2">
+            <span>👋 Hola, <span id="welcomeName" class="font-semibold text-accent-pink"></span></span>
+            <span class="text-gray-400 text-xs">🔒 Datos guardados localmente</span>
+            <button onclick="doLogout()"
+                style="padding:.3rem .85rem;background:transparent;border:1.5px solid #E27D60;color:#E27D60;border-radius:8px;font-size:.8rem;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif"
+                onmouseover="this.style.background='#E27D60';this.style.color='#fff'"
+                onmouseout="this.style.background='transparent';this.style.color='#E27D60'">
+                Cerrar sesión
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Formulario nueva observación -->
+        <div class="lg:col-span-1 bg-card-light p-6 rounded-lg shadow-lg h-fit">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Añadir Nueva Observación</h2>
+            <form id="entryForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Foto</label>
+                    <input type="file" id="photoInput" accept="image/*"
+                           class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-accent-pink file:text-white hover:file:bg-accent-pink-dark file:cursor-pointer">
+                    <button type="button" id="generateNotesBtn"
+                            class="w-full mt-2 bg-purple-500 hover:bg-purple-600 text-white text-sm font-medium py-2 px-3 rounded-lg flex items-center justify-center space-x-2 transition-colors disabled:bg-gray-400">
+                        <span>✨ Generar Borrador de Notas (con IA)</span>
+                    </button>
+                    <div id="generateNotesLoader" class="hidden text-sm text-purple-600 mt-2 text-center">Analizando foto...</div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Notas</label>
+                    <textarea id="notesInput" rows="4" placeholder="Describe la condición, ubicación, síntomas, etc."
+                              class="w-full p-3 bg-white border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent-pink focus:border-accent-pink"></textarea>
+                </div>
+                <button type="submit" id="saveButton"
+                        class="w-full bg-accent-pink hover:bg-accent-pink-dark text-white font-bold py-3 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2 disabled:bg-gray-400 disabled:cursor-not-allowed">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>Guardar Entrada</span>
+                </button>
+                <div id="statusMessage" class="text-sm text-center mt-2"></div>
+            </form>
+        </div>
+
+        <!-- Historial + Gráfica -->
+        <div class="lg:col-span-2">
+            <div class="bg-card-light p-6 rounded-lg shadow-lg mb-8">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-700">Tu Historial Visual</h2>
+                <div id="entriesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <p id="loadingEntries" class="text-gray-500 col-span-full text-center">Cargando entradas...</p>
+                </div>
+            </div>
+            <div class="bg-card-light p-6 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-700 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-accent-pink mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>Progreso de la Piel</span>
+                </h2>
+                <div class="relative h-64 w-full"><canvas id="skinProgressChart"></canvas></div>
+                <p class="text-sm text-gray-500 mt-4 text-center">Número de entradas registradas a lo largo del tiempo.</p>
+            </div>
+        </div>
+
+    </main>
+</div>
+</div>
+
+<!-- Modal: ver entrada completa -->
+<div id="entryModal" class="hidden fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4">
+    <div class="bg-card-light rounded-lg shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto text-gray-700" onclick="event.stopPropagation()">
+        <div class="p-4 md:p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modalDate" class="text-xl font-semibold text-accent-pink"></h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <img id="modalImage" src="" alt="Entrada" class="w-full h-auto object-contain rounded-lg mb-4 max-h-[60vh] border border-gray-200">
+            <h4 class="text-lg font-semibold mb-2">Notas:</h4>
+            <p id="modalNotes" class="text-gray-600 bg-white p-4 rounded-lg whitespace-pre-wrap border border-gray-200"></p>
+            <div class="mt-4 flex justify-end">
+                <button onclick="deleteCurrentEntry()"
+                        class="flex items-center gap-2 text-sm text-red-500 border border-red-300 hover:bg-red-50 px-3 py-1.5 rounded-lg transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                    Eliminar entrada
+                </button>
+            </div>
+            <div class="mt-6">
+                <h4 class="text-lg font-semibold mb-2">Recomendaciones de IA</h4>
+                <div id="aiRecommendationLoader" class="hidden flex items-center justify-center py-4">
+                    <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-8 w-8 mr-3"></div>
+                    <span class="text-gray-600">Analizando imagen...</span>
+                </div>
+                <p id="aiRecommendationText" class="text-gray-600 bg-white p-4 rounded-lg whitespace-pre-wrap border border-gray-200 min-h-[50px]">
+                    Haz clic en el botón para obtener una recomendación generada por IA. Esto no es un consejo médico.
+                </p>
+                <button id="getAiRecommendationBtn"
+                        class="w-full mt-3 bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2">
+                    <span>✨ Generar y Guardar Recomendación</span>
+                </button>
+                <p id="aiRecommendationSaved" class="hidden text-sm text-green-700 mt-3 text-center font-medium">✅ Recomendación guardada en tu historial.</p>
+                <p class="text-xs text-gray-500 mt-2 text-center">La IA puede cometer errores. Consulta a un profesional de la salud.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: recomendación post-guardado -->
+<div id="recommendationModal" class="hidden fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4">
+    <div class="bg-card-light rounded-lg shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto text-gray-700" onclick="event.stopPropagation()">
+        <div class="p-4 md:p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold text-accent-pink">Recomendaciones de Cuidado (IA)</h3>
+                <button onclick="closePostSaveModal()" class="text-gray-500 hover:text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="postSaveLoader" class="flex flex-col items-center justify-center py-8">
+                <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12"></div>
+                <span class="text-gray-600 mt-4">Analizando imagen y notas...</span>
+            </div>
+            <p id="postSaveRecommendationText" class="hidden text-gray-600 bg-white p-4 rounded-lg whitespace-pre-wrap border border-gray-200 min-h-[100px]"></p>
+            <p class="text-xs text-gray-500 mt-4 text-center">Guardado en tu entrada. Esto no es un consejo médico.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS — orden importa:
+     1. db.js      (base de datos)
+     2. auth.js    (login/registro)
+     3. app.js     (lógica principal)
+     4. gemini.js  (inteligencia artificial)
+══════════════════════════════════════════ -->
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/gemini.js"></script>
+
+</body>
+</html>

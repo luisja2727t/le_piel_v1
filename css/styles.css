@@ -1,0 +1,144 @@
+/* ═══════════════════════════════════════
+   PIEL RADIANTE — Estilos globales
+═══════════════════════════════════════ */
+
+/* ── BASE ─────────────────────────── */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F8F4EA;
+    color: #5C4B51;
+}
+
+/* ── COMPONENTES GENERALES ─────────── */
+.bg-card-light {
+    background-color: #FFF9F4;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.text-accent-pink  { color: #E27D60; }
+.bg-accent-pink    { background-color: #E27D60; }
+.border-accent-pink { border-color: #E27D60; }
+
+.hover\:bg-accent-pink-dark:hover { background-color: #D16B51; }
+.focus\:ring-accent-pink:focus    { --tw-ring-color: #E27D60; }
+
+/* ── SPINNER ──────────────────────── */
+.loader {
+    border-top-color: #E27D60;
+    animation: spin 1s linear infinite;
+    -webkit-animation: spin 1s linear infinite;
+}
+@-webkit-keyframes spin { 0%{-webkit-transform:rotate(0deg)} 100%{-webkit-transform:rotate(360deg)} }
+@keyframes spin          { 0%{transform:rotate(0deg)}         100%{transform:rotate(360deg)} }
+
+/* ═══════════════════════════════════════
+   AUTH SCREEN
+═══════════════════════════════════════ */
+#authScreen {
+    position: fixed; inset: 0;
+    background: #F8F4EA;
+    z-index: 9999;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 1.5rem;
+}
+#authScreen::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none;
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(226,125,96,.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(124,92,191,.07) 0%, transparent 60%);
+}
+#authScreen.hide { display: none !important; }
+
+.auth-brand {
+    text-align: center; margin-bottom: 1.75rem;
+    animation: aDown .55s ease both; position: relative; z-index: 1;
+}
+.auth-title {
+    font-family: 'Playfair Display', serif; font-size: 2.1rem; color: #E27D60;
+    display: flex; align-items: center; justify-content: center; gap: .45rem;
+}
+.auth-sub { color: #6b7280; font-size: .95rem; margin-top: .2rem; }
+
+.auth-card {
+    background: #FFF9F4; border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.09);
+    width: 100%; max-width: 430px; overflow: hidden;
+    animation: aUp .55s ease .08s both; position: relative; z-index: 1;
+}
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #F0EAE0; }
+.auth-tab {
+    padding: .95rem; text-align: center; cursor: pointer;
+    font-weight: 500; font-size: .9rem; color: #9ca3af;
+    border: none; background: transparent;
+    transition: color .2s, background .2s; font-family: 'Inter', sans-serif;
+}
+.auth-tab.active { background: #FFF9F4; color: #E27D60; border-bottom: 2px solid #E27D60; }
+
+.auth-panel { display: none; padding: 1.75rem 1.75rem 1.5rem; }
+.auth-panel.active { display: block; }
+.auth-ptitle { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: #374151; margin-bottom: .2rem; }
+.auth-pdesc  { font-size: .83rem; color: #9ca3af; margin-bottom: 1.4rem; }
+
+.auth-field { margin-bottom: 1rem; }
+.auth-lbl   { display: block; font-size: .8rem; font-weight: 500; color: #6b7280; margin-bottom: .35rem; }
+.auth-inp {
+    width: 100%; padding: .65rem .9rem;
+    border: 1.5px solid #e5e0d8; border-radius: 10px;
+    font-family: 'Inter', sans-serif; font-size: .9rem;
+    color: #374151; background: #F8F4EA; outline: none;
+    transition: border-color .2s, box-shadow .2s; box-sizing: border-box;
+}
+.auth-inp:focus { border-color: #E27D60; box-shadow: 0 0 0 3px rgba(226,125,96,.13); background: #fff; }
+
+.auth-pw       { position: relative; }
+.auth-pw .auth-inp { padding-right: 2.6rem; }
+.auth-eye {
+    position: absolute; right: .8rem; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer; font-size: .95rem; color: #9ca3af; padding: 0;
+}
+.auth-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+
+.auth-btn-coral {
+    width: 100%; padding: .82rem; background: #E27D60; color: #fff;
+    border: none; border-radius: 12px; font-family: 'Inter', sans-serif;
+    font-size: .97rem; font-weight: 600; cursor: pointer; margin-top: .5rem;
+    transition: background .2s, transform .15s;
+    display: flex; align-items: center; justify-content: center; gap: .4rem;
+    box-shadow: 0 4px 14px rgba(226,125,96,.32);
+}
+.auth-btn-coral:hover:not(:disabled) { background: #D16B51; transform: translateY(-1px); }
+
+.auth-btn-purple {
+    width: 100%; padding: .82rem; background: #7c5cbf; color: #fff;
+    border: none; border-radius: 12px; font-family: 'Inter', sans-serif;
+    font-size: .97rem; font-weight: 600; cursor: pointer; margin-top: .5rem;
+    transition: background .2s, transform .15s;
+    display: flex; align-items: center; justify-content: center; gap: .4rem;
+    box-shadow: 0 4px 14px rgba(124,92,191,.3);
+}
+.auth-btn-purple:hover:not(:disabled) { background: #6649a8; transform: translateY(-1px); }
+
+.auth-btn-coral:disabled,
+.auth-btn-purple:disabled { opacity: .6; cursor: not-allowed; }
+
+.sbar  { height: 4px; border-radius: 2px; background: #e5e0d8; margin-top: .35rem; overflow: hidden; }
+.sfill { height: 100%; border-radius: 2px; width: 0; transition: width .3s, background .3s; }
+
+.auth-msg { font-size: .8rem; padding: .45rem .7rem; border-radius: 8px; margin-top: .45rem; display: none; }
+.auth-msg.error   { color: #b91c1c; background: #fef2f2; display: block; }
+.auth-msg.success { color: #15803d; background: #f0fdf4; display: block; }
+
+.aspin {
+    width: 15px; height: 15px;
+    border: 2px solid rgba(255,255,255,.4); border-top-color: #fff;
+    border-radius: 50%; animation: spin .6s linear infinite; display: none;
+}
+.auth-foot {
+    text-align: center; padding: .9rem 1.75rem 1.4rem;
+    font-size: .78rem; color: #9ca3af; border-top: 1px solid #F0EAE0;
+}
+.auth-foot a { color: #E27D60; text-decoration: none; }
+.auth-foot a:hover { text-decoration: underline; }
+
+@keyframes aDown { from{opacity:0;transform:translateY(-14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes aUp   { from{opacity:0;transform:translateY(18px)}  to{opacity:1;transform:translateY(0)} }
